@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153522-5C90-oeis-a096127-factorial-divisibility-prime-powers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 2$, let $a(n)$ be the largest nonnegative integer $k$ for which $(n!)^k$ divides $(n^2)!$. The conjecture is that for every such $n$, if $a(n)=n+1$, then $n$ is a prime power. Here a prime power includes a prime itself.",
+          "title": "The prime-power conjecture for factorial divisibility in OEIS A096127",
+          "value": "The conjecture constrains the prime factorization of an index from the maximum exponent in a factorial divisibility relation."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 2$，令 $a(n)$ 为使 $(n!)^k$ 整除 $(n^2)!$ 的最大非负整数 $k$。猜想是，对每个这样的 $n$，若 $a(n)=n+1$，则 $n$ 是素数幂。这里素数本身也算作素数幂。",
+          "title": "OEIS A096127 阶乘整除的素数幂猜想",
+          "value": "这条猜想由阶乘整除关系中的最大指数推出下标的素因数分解限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "OEIS A096127, COMMENTS, the conjecture that $a(n)=n+1$ only when $n$ is a prime or a power of a prime. The NAME defines $a(n)$ and OFFSET is 2,1.",
+        "path": "README.md",
+        "prior_credit": "The entry credits Amarnath Murthy. The COMMENTS note records Amiram Eldar's finite check for $2\\le n\\le5000$ dated April 6, 2021. The later Trureturing theorem proves both directions for every $n\\ge2$. Its forward implication proves the conjecture stated here.",
+        "revision": "7e0a276f8f615e2bc5ada31259802582dc9419c2",
+        "sha256": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8"
+      },
+      "state": "preparing",
+      "target_digest": "8ae4ad3ec5f85e8cf76f270312f1d8557a9854859f588a27583b1ed3cf2c255a"
+    }
+  }
 }
