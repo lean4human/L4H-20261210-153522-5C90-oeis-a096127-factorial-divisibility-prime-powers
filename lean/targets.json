@@ -24,6 +24,30 @@
           "value": "这条猜想由阶乘整除关系中的最大指数推出下标的素因数分解限制。"
         }
       },
+      "review": {
+        "boundary_cases": "The factorial base equals one at indices zero and one, which are excluded. The index two and prime exponents of one are included.",
+        "correspondence": {
+          "conclusion": "For each natural index meeting the hypothesis, the target concludes IsPrimePow n.",
+          "correspondence": "The factorial base exceeds one on this domain, so admissible exponents form a finite initial segment and the two adjacent tests locate its maximum.",
+          "definitions": "A096127 NAME defines the maximum through the integral factorial quotient. IsPrimePow represents a prime to a positive exponent.",
+          "hypotheses": "OFFSET starts at two. The exact exponent condition is divisibility at n + 1 and nondivisibility at n + 2.",
+          "reviewer": "site-review-CWMpQQa0PrkaOQMt5_riOTLv7cg-_r6YFMT8dWcFf0g",
+          "scope": "This review covers the single conjecture stated in A096127 COMMENTS. Trureturing independently records both directions, of which the forward direction proves the frozen target.",
+          "source_statement": "OEIS A096127 COMMENTS asks whether the largest exponent equals n + 1 only for a prime or power of a prime."
+        },
+        "dependencies": "The target uses Mathlib natural factorial, powers, divisibility and IsPrimePow. A later proof can apply the fixed Trureturing declaration’s forward implication.",
+        "domains": "Indices and exponents for the divisibility relation are natural numbers. The index starts at two and the exponent of the prime base is positive.",
+        "evidence": {
+          "audit_sha256": "d02f896592a4da8758806539a34c3fc03dbc2b5a59af1b1b52718102239004c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0656950f8314d9384377bfd138c42ff8ed2c5e099f3478e6369f34b2ac212b62"
+        },
+        "nonvacuity": "At index two, eight divides twenty-four and sixteen does not, so an index satisfies the exact-exponent hypothesis.",
+        "preparer": "site-publication-7e0a276f8f615e2bc5ada31259802582dc9419c2",
+        "reviewer": "site-review-CWMpQQa0PrkaOQMt5_riOTLv7cg-_r6YFMT8dWcFf0g",
+        "source_sha256": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8",
+        "target_digest": "8ae4ad3ec5f85e8cf76f270312f1d8557a9854859f588a27583b1ed3cf2c255a"
+      },
       "source": {
         "authors": [
           "Amarnath Murthy"
@@ -34,7 +58,7 @@
         "revision": "7e0a276f8f615e2bc5ada31259802582dc9419c2",
         "sha256": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ae4ad3ec5f85e8cf76f270312f1d8557a9854859f588a27583b1ed3cf2c255a"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence starts at $n=2$. Divisibility is in the natural numbers.",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    (n.factorial ^ (n + 1) ∣ (n ^ 2).factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $n\\ge 2$, let $a(n)$ be the largest nonnegative integer $k$ for which $(n!)^k$ divides $(n^2)!$.",
+      "id": "maximum-exponent",
+      "lean_fragment": "n.factorial ^ (n + 1) ∣ (n ^ 2).factorial ∧\n      ¬ (n.factorial ^ (n + 2) ∣ (n ^ 2).factorial)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $a(n)=n+1$ is equivalent to $(n!)^{n+1}\\mid(n^2)!$ and $(n!)^{n+2}\\nmid(n^2)!$.",
+      "id": "exact-exponent",
+      "lean_fragment": "(n.factorial ^ (n + 1) ∣ (n ^ 2).factorial ∧\n      ¬ (n.factorial ^ (n + 2) ∣ (n ^ 2).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for every such $n$, if $a(n)=n+1$, then $n$ is a prime power.",
+      "id": "only-if",
+      "lean_fragment": "(n.factorial ^ (n + 1) ∣ (n ^ 2).factorial ∧\n      ¬ (n.factorial ^ (n + 2) ∣ (n ^ 2).factorial)) →\n    IsPrimePow n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime power is $p^e$ for a prime $p$ and an integer $e\\ge1$.",
+      "id": "prime-power-definition",
+      "lean_fragment": "¬ (n.factorial ^ (n + 2) ∣ (n ^ 2).factorial)) →\n    IsPrimePow n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7e0a276f8f615e2bc5ada31259802582dc9419c2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses adjacent powers of the same factorial to express exactness and formalizes the only-if direction of the OEIS conjecture.",
+      "credit": "OEIS entry A096127 credits Amarnath Murthy and is dated July 3, 2004. Amiram Eldar recorded the check through index 5000 on April 6, 2021. Trureturing supplies the later full proof through the forward direction of its factorial-square divisibility classification.",
+      "motivation": "The largest power of one factorial dividing another gives information about the prime factors of the index.",
+      "statement": "For each natural number $n\\ge 2$, let $a(n)$ be the largest nonnegative integer $k$ for which $(n!)^k$ divides $(n^2)!$. The conjecture is that for every such $n$, if $a(n)=n+1$, then $n$ is a prime power. Here a prime power includes a prime itself.",
+      "title": "The prime-power conjecture for factorial divisibility in OEIS A096127"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 将最大指数恰好等于下标加一写成相邻两次整除检验，并据此表述 OEIS 原文的必要条件。",
+      "credit": "OEIS A096127 的条目署名为 Amarnath Murthy，日期为 2004 年 7 月 3 日。Amiram Eldar 于 2021 年 4 月 6 日记录了至下标 5000 的有限检验。Trureturing 后来的阶乘整除分类定理以正向蕴含完整证明了本站目标。",
+      "motivation": "用一个阶乘的幂整除另一个阶乘时，最大可取指数能限制下标的素因数分解。",
+      "statement": "对每个自然数 $n\\ge 2$，令 $a(n)$ 为使 $(n!)^k$ 整除 $(n^2)!$ 的最大非负整数 $k$。猜想是，对每个这样的 $n$，若 $a(n)=n+1$，则 $n$ 是素数幂。这里素数本身也算作素数幂。",
+      "title": "OEIS A096127 阶乘整除的素数幂猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153522-5C90-oeis-a096127-factorial-divisibility-prime-powers",
+  "review_scope": {
+    "boundary_cases": "The factorial base equals one at indices zero and one, which are excluded. The index two and prime exponents of one are included.",
+    "correspondence": {
+      "conclusion": "For each natural index meeting the hypothesis, the target concludes IsPrimePow n.",
+      "correspondence": "The factorial base exceeds one on this domain, so admissible exponents form a finite initial segment and the two adjacent tests locate its maximum.",
+      "definitions": "A096127 NAME defines the maximum through the integral factorial quotient. IsPrimePow represents a prime to a positive exponent.",
+      "hypotheses": "OFFSET starts at two. The exact exponent condition is divisibility at n + 1 and nondivisibility at n + 2.",
+      "reviewer": "site-review-CWMpQQa0PrkaOQMt5_riOTLv7cg-_r6YFMT8dWcFf0g",
+      "scope": "This review covers the single conjecture stated in A096127 COMMENTS. Trureturing independently records both directions, of which the forward direction proves the frozen target.",
+      "source_statement": "OEIS A096127 COMMENTS asks whether the largest exponent equals n + 1 only for a prime or power of a prime."
+    },
+    "dependencies": "The target uses Mathlib natural factorial, powers, divisibility and IsPrimePow. A later proof can apply the fixed Trureturing declaration’s forward implication.",
+    "domains": "Indices and exponents for the divisibility relation are natural numbers. The index starts at two and the exponent of the prime base is positive.",
+    "nonvacuity": "At index two, eight divides twenty-four and sixteen does not, so an index satisfies the exact-exponent hypothesis.",
+    "preparer": "site-publication-7e0a276f8f615e2bc5ada31259802582dc9419c2",
+    "reviewer": "site-review-CWMpQQa0PrkaOQMt5_riOTLv7cg-_r6YFMT8dWcFf0g",
+    "source_sha256": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8",
+    "target_digest": "8ae4ad3ec5f85e8cf76f270312f1d8557a9854859f588a27583b1ed3cf2c255a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "OEIS A096127, COMMENTS, the conjecture that $a(n)=n+1$ only when $n$ is a prime or a power of a prime. The NAME defines $a(n)$ and OFFSET is 2,1.",
+    "path": "README.md",
+    "prior_credit": "The entry credits Amarnath Murthy. The COMMENTS note records Amiram Eldar's finite check for $2\\le n\\le5000$ dated April 6, 2021. The later Trureturing theorem proves both directions for every $n\\ge2$. Its forward implication proves the conjecture stated here.",
+    "revision": "7e0a276f8f615e2bc5ada31259802582dc9419c2",
+    "sha256": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8"
+  },
+  "source_digest": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8",
+  "sources": {
+    "README.md": {
+      "sha256": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (n.factorial ^ (n + 1) ∣ (n ^ 2).factorial ∧\n      ¬ (n.factorial ^ (n + 2) ∣ (n ^ 2).factorial)) →\n    IsPrimePow n\n",
+    "state": "preparing",
+    "target_digest": "8ae4ad3ec5f85e8cf76f270312f1d8557a9854859f588a27583b1ed3cf2c255a"
+  },
+  "target_id": "proposition"
+}
