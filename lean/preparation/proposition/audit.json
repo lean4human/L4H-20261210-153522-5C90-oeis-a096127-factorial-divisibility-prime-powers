@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero and one the factorial base is one and the exponent has no finite maximum. Index two is included as the first term.",
+      "clause": "domain",
+      "conclusion": "Every index of A096127 is covered by this domain and the prime-power conclusion comes after the exact-exponent condition.",
+      "definitions": "The first OFFSET component is 2. Both factorials and the divisibility predicate are taken in the natural numbers.",
+      "dependencies": "The restriction comes from the OEIS OFFSET and the base property n! > 1 on n ≥ 2. Lean uses ordinary natural arithmetic.",
+      "hypotheses": "The same bound governs both the maximum-exponent hypothesis and the prime-power conclusion for each index.",
+      "nonvacuity": "Index two lies in the domain and satisfies the exactness condition because 8 divides 24 and 16 does not divide 24.",
+      "quantifiers": "The outer binder ranges over every natural number and uses 2 ≤ n as the domain restriction for the implication.",
+      "scope_and_credit": "The domain follows A096127 NAME and OFFSET under Murthy’s entry attribution and applies to all its indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is included because its power is one. Positive exponents eventually exceed the positive dividend.",
+      "clause": "maximum-exponent",
+      "conclusion": "The target expresses the maximum’s equality to n + 1 by a pair of divisibility tests, which avoids introducing a sequence function.",
+      "definitions": "An integral quotient (n²)!/(n!)^k says exactly that the kth power of n! divides the factorial of n squared.",
+      "dependencies": "Every lower power divides any higher power. Transitivity of divisibility makes the set an initial segment.",
+      "hypotheses": "The bound n ≥ 2 gives n! > 1 and the factorial of n squared is positive, so the admissible exponents are bounded.",
+      "nonvacuity": "The admissible set contains zero and powers exceed the fixed positive dividend for large exponents, so the maximum exists for each index.",
+      "quantifiers": "For each fixed natural index n ≥ 2, the definition takes the maximum over all nonnegative integer exponents k.",
+      "scope_and_credit": "This is the definition in A096127 NAME. The formalization uses it only at the equality asked for in COMMENTS.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjacent exponents differ by one throughout the domain, including at n = 2, where they are three and four.",
+      "clause": "exact-exponent",
+      "conclusion": "When the first power divides and the next fails, every exponent above n + 1 fails because its power is a multiple of the next one.",
+      "definitions": "The first test asks whether the (n + 1)st power divides (n²)!. The second negates divisibility by the (n + 2)nd power.",
+      "dependencies": "The equivalence uses the sequence definition, divisibility transitivity and the nesting of powers of the same base.",
+      "hypotheses": "The assumption a(n) = n + 1 forces divisibility at n + 1 and failure at n + 2 since that exponent is larger.",
+      "nonvacuity": "At n = 2 the positive test gives 2³ ∣ 4! and the negative test gives failure of 2⁴ ∣ 4!, realizing the conjunction.",
+      "quantifiers": "For every natural n in the offset domain, both tests apply to the same n and together specify the value of its maximum.",
+      "scope_and_credit": "The equivalence is an encoding of the hypothesis in A096127 COMMENTS. It leaves the conclusion direction as the source’s only-if.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index two is an allowed prime with exponent one. The OEIS example a(6) = 8 has n + 1 = 7 and falls outside the premise.",
+      "clause": "only-if",
+      "conclusion": "The Lean arrow after the conjunction concludes IsPrimePow n. The fixed Trureturing biconditional supplies this arrow via its forward implication.",
+      "definitions": "The conjunction expresses a(n) = n + 1 and IsPrimePow n denotes a prime raised to a positive integer exponent.",
+      "dependencies": "Mathlib provides factorial and IsPrimePow. Neither the finite OEIS check nor the converse direction is needed for this source correspondence.",
+      "hypotheses": "The target requires 2 ≤ n plus both adjacent-exponent tests before asking for IsPrimePow n.",
+      "nonvacuity": "Index two gives a concrete instance in which the hypothesis holds and the prime-power conclusion has the witness 2¹.",
+      "quantifiers": "The phrase “only when” puts the equality on the premise side for every index and leaves the prime base and exponent existential.",
+      "scope_and_credit": "A096127 COMMENTS states this conjecture. The entry credits Murthy, Eldar checked a finite range, and Trureturing supplied the later full proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one is admitted, exponent zero is excluded, and neither zero nor one is in the indexed domain.",
+      "clause": "prime-power-definition",
+      "conclusion": "Exponent one includes every prime itself, as specified by the words “prime or a power of a prime” in COMMENTS.",
+      "definitions": "On natural numbers the prime-power predicate reads n = p^e for p prime and positive natural e, equivalent to a positive integer exponent.",
+      "dependencies": "The imported Mathlib definition is used in the fixed theorem through its natural-number characterization isPrimePow_nat_iff.",
+      "hypotheses": "The predicate is concluded under the same offset and exact-exponent hypothesis as the source. The base is required to be prime.",
+      "nonvacuity": "The boundary index two is a prime power with prime base two and exponent one, so the prime case is represented.",
+      "quantifiers": "For a given index, IsPrimePow asks for some prime base and some positive exponent, with both witnesses inside the conclusion.",
+      "scope_and_credit": "The prime-power definition preserves Murthy’s OEIS wording. The fixed Trureturing theorem uses the same Lean predicate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0656950f8314d9384377bfd138c42ff8ed2c5e099f3478e6369f34b2ac212b62",
+  "repository": "lean4human/L4H-20261210-153522-5C90-oeis-a096127-factorial-divisibility-prime-powers",
+  "reviewer_operation": "site-review-CWMpQQa0PrkaOQMt5_riOTLv7cg-_r6YFMT8dWcFf0g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A096127 NAME defines the largest exponent and OFFSET starts its indices at two. Its single COMMENTS conjecture puts that maximum equaling n + 1 before the prime-power conclusion. The five clauses cover the domain, the maximum, its equivalent adjacent exponent tests, the direction, and the positive prime exponent including exponent one. The COMMENTS finite check is historical evidence. The later Trureturing classification supplies the full forward implication.",
+  "source_digest": "681180ddd2c0ac06ee8dc98fa9dc59828083da6cb3f66e46556e44059654baa8",
+  "target_id": "proposition"
+}
