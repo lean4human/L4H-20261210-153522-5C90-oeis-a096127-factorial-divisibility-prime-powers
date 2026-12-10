@@ -43,7 +43,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "the-omega-institute/lean4human-prover-template"
+repository: "lean4human/L4H-20261210-153522-5C90-oeis-a096127-factorial-divisibility-prime-powers"
 required_check: Check
 roadmap_actions_lock: false
 strict_host_adapters: {}
